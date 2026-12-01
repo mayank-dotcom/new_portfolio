@@ -56,31 +56,31 @@ const CONTACTS: {
   href: string;
   external: boolean;
 }[] = [
-  {
-    kind: 'phone',
-    label: '+91 99844 88950',
-    href: 'tel:+919984488950',
-    external: false,
-  },
-  {
-    kind: 'mail',
-    label: 'mayank642work@gmail.com',
-    href: 'mailto:mayank642work@gmail.com',
-    external: false,
-  },
-  {
-    kind: 'github',
-    label: 'mayank-dotcom',
-    href: 'https://github.com/mayank-dotcom',
-    external: true,
-  },
-  {
-    kind: 'linkedin',
-    label: 'Mayank Mishra',
-    href: 'https://linkedin.com/in/mayank-mishra-475570328',
-    external: true,
-  },
-];
+    {
+      kind: 'phone',
+      label: '+91 99844 88950',
+      href: 'tel:+919984488950',
+      external: false,
+    },
+    {
+      kind: 'mail',
+      label: 'mayank642work@gmail.com',
+      href: 'mailto:mayank642work@gmail.com',
+      external: false,
+    },
+    {
+      kind: 'github',
+      label: 'mayank-dotcom',
+      href: 'https://github.com/mayank-dotcom',
+      external: true,
+    },
+    {
+      kind: 'linkedin',
+      label: 'Mayank Mishra',
+      href: 'https://linkedin.com/in/mayank-mishra-475570328',
+      external: true,
+    },
+  ];
 
 function PixelRetroBadge({ kind }: { kind: ContactKind }) {
   return (
@@ -112,99 +112,99 @@ function PixelRetroBadge({ kind }: { kind: ContactKind }) {
         className="w-8 h-8 lg:w-[clamp(24px,2.5vw,48px)] lg:h-[clamp(24px,2.5vw,48px)] shrink-0 pixel-art transition-transform duration-150 group-hover:-translate-y-0.5"
         shapeRendering="crispEdges"
       >
-      {/* White interior (keeps a crisp 1px white gap inside the border on hover) */}
-      <rect x="1" y="1" width="14" height="14" fill="#FFFFFF" />
+        {/* White interior (keeps a crisp 1px white gap inside the border on hover) */}
+        <rect x="1" y="1" width="14" height="14" fill="#FFFFFF" />
 
-      {/* Inner black fill on hover with 1-unit gap from the outer border */}
-      <rect
-        x="2"
-        y="2"
-        width="12"
-        height="12"
-        fill="#111111"
-        className="opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-      />
+        {/* Inner black fill on hover with 1-unit gap from the outer border */}
+        <rect
+          x="2"
+          y="2"
+          width="12"
+          height="12"
+          fill="#111111"
+          className="opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+        />
 
-      {/* 8-bit stepped retro notched border */}
-      <g fill="#111111">
-        <rect x="2" y="0" width="12" height="1" />
-        <rect x="2" y="15" width="12" height="1" />
-        <rect x="0" y="2" width="1" height="12" />
-        <rect x="15" y="2" width="1" height="12" />
-        <rect x="1" y="1" width="1" height="1" />
-        <rect x="14" y="1" width="1" height="1" />
-        <rect x="1" y="14" width="1" height="1" />
-        <rect x="14" y="14" width="1" height="1" />
-      </g>
-
-      {/* 8-bit pixel icon (black by default, white on hover) */}
-      {kind === 'github' ? (
-        <>
-          {/* Default: black pixel circle + white Octocat */}
-          <g className="transition-opacity duration-150 group-hover:opacity-0">
-            <rect x="5" y="2" width="6" height="12" fill="#111111" />
-            <rect x="3" y="3" width="10" height="10" fill="#111111" />
-            <rect x="2" y="5" width="12" height="6" fill="#111111" />
-            <rect x="5" y="4" width="1" height="2" fill="#FFFFFF" />
-            <rect x="10" y="4" width="1" height="2" fill="#FFFFFF" />
-            <rect x="5" y="5" width="6" height="4" fill="#FFFFFF" />
-            <rect x="4" y="6" width="8" height="2" fill="#FFFFFF" />
-            <rect x="3" y="9" width="2" height="1" fill="#FFFFFF" />
-            <rect x="4" y="10" width="2" height="1" fill="#FFFFFF" />
-            <rect x="6" y="9" width="4" height="5" fill="#FFFFFF" />
-          </g>
-          {/* Hover: crisp white Octocat on the inner black square */}
-          <g
-            fill="#FFFFFF"
-            className="opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-          >
-            <rect x="5" y="4" width="1" height="2" />
-            <rect x="10" y="4" width="1" height="2" />
-            <rect x="5" y="5" width="6" height="4" />
-            <rect x="4" y="6" width="8" height="2" />
-            <rect x="3" y="9" width="2" height="1" />
-            <rect x="4" y="10" width="2" height="1" />
-            <rect x="6" y="9" width="4" height="4" />
-          </g>
-        </>
-      ) : (
-        <g
-          fill="currentColor"
-          className="text-[#111111] transition-colors duration-150 group-hover:text-white"
-        >
-          {kind === 'phone' && (
-            <>
-              <rect x="4" y="4" width="3" height="2" />
-              <rect x="4" y="6" width="2" height="4" />
-              <rect x="6" y="8" width="2" height="2" />
-              <rect x="6" y="10" width="6" height="2" />
-              <rect x="10" y="9" width="2" height="2" />
-            </>
-          )}
-          {kind === 'mail' && (
-            <>
-              <rect x="3" y="4" width="10" height="1" />
-              <rect x="3" y="11" width="10" height="1" />
-              <rect x="3" y="5" width="1" height="6" />
-              <rect x="12" y="5" width="1" height="6" />
-              <rect x="4" y="5" width="2" height="1" />
-              <rect x="10" y="5" width="2" height="1" />
-              <rect x="5" y="6" width="2" height="1" />
-              <rect x="9" y="6" width="2" height="1" />
-              <rect x="7" y="7" width="2" height="1" />
-            </>
-          )}
-          {kind === 'linkedin' && (
-            <>
-              <rect x="4" y="4" width="2" height="1" />
-              <rect x="4" y="6" width="2" height="6" />
-              <rect x="7" y="6" width="2" height="6" />
-              <rect x="9" y="6" width="2" height="1" />
-              <rect x="10" y="7" width="2" height="5" />
-            </>
-          )}
+        {/* 8-bit stepped retro notched border */}
+        <g fill="#111111">
+          <rect x="2" y="0" width="12" height="1" />
+          <rect x="2" y="15" width="12" height="1" />
+          <rect x="0" y="2" width="1" height="12" />
+          <rect x="15" y="2" width="1" height="12" />
+          <rect x="1" y="1" width="1" height="1" />
+          <rect x="14" y="1" width="1" height="1" />
+          <rect x="1" y="14" width="1" height="1" />
+          <rect x="14" y="14" width="1" height="1" />
         </g>
-      )}
+
+        {/* 8-bit pixel icon (black by default, white on hover) */}
+        {kind === 'github' ? (
+          <>
+            {/* Default: black pixel circle + white Octocat */}
+            <g className="transition-opacity duration-150 group-hover:opacity-0">
+              <rect x="5" y="2" width="6" height="12" fill="#111111" />
+              <rect x="3" y="3" width="10" height="10" fill="#111111" />
+              <rect x="2" y="5" width="12" height="6" fill="#111111" />
+              <rect x="5" y="4" width="1" height="2" fill="#FFFFFF" />
+              <rect x="10" y="4" width="1" height="2" fill="#FFFFFF" />
+              <rect x="5" y="5" width="6" height="4" fill="#FFFFFF" />
+              <rect x="4" y="6" width="8" height="2" fill="#FFFFFF" />
+              <rect x="3" y="9" width="2" height="1" fill="#FFFFFF" />
+              <rect x="4" y="10" width="2" height="1" fill="#FFFFFF" />
+              <rect x="6" y="9" width="4" height="5" fill="#FFFFFF" />
+            </g>
+            {/* Hover: crisp white Octocat on the inner black square */}
+            <g
+              fill="#FFFFFF"
+              className="opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+            >
+              <rect x="5" y="4" width="1" height="2" />
+              <rect x="10" y="4" width="1" height="2" />
+              <rect x="5" y="5" width="6" height="4" />
+              <rect x="4" y="6" width="8" height="2" />
+              <rect x="3" y="9" width="2" height="1" />
+              <rect x="4" y="10" width="2" height="1" />
+              <rect x="6" y="9" width="4" height="4" />
+            </g>
+          </>
+        ) : (
+          <g
+            fill="currentColor"
+            className="text-[#111111] transition-colors duration-150 group-hover:text-white"
+          >
+            {kind === 'phone' && (
+              <>
+                <rect x="4" y="4" width="3" height="2" />
+                <rect x="4" y="6" width="2" height="4" />
+                <rect x="6" y="8" width="2" height="2" />
+                <rect x="6" y="10" width="6" height="2" />
+                <rect x="10" y="9" width="2" height="2" />
+              </>
+            )}
+            {kind === 'mail' && (
+              <>
+                <rect x="3" y="4" width="10" height="1" />
+                <rect x="3" y="11" width="10" height="1" />
+                <rect x="3" y="5" width="1" height="6" />
+                <rect x="12" y="5" width="1" height="6" />
+                <rect x="4" y="5" width="2" height="1" />
+                <rect x="10" y="5" width="2" height="1" />
+                <rect x="5" y="6" width="2" height="1" />
+                <rect x="9" y="6" width="2" height="1" />
+                <rect x="7" y="7" width="2" height="1" />
+              </>
+            )}
+            {kind === 'linkedin' && (
+              <>
+                <rect x="4" y="4" width="2" height="1" />
+                <rect x="4" y="6" width="2" height="6" />
+                <rect x="7" y="6" width="2" height="6" />
+                <rect x="9" y="6" width="2" height="1" />
+                <rect x="10" y="7" width="2" height="5" />
+              </>
+            )}
+          </g>
+        )}
       </svg>
     </span>
   );
@@ -220,18 +220,18 @@ function PixelChecker({
   const cells: [number, number, string][] =
     pattern === 'full'
       ? [
-          [0, 0, '#222222'],
-          [2, 0, '#C8C8C4'],
-          [1, 1, '#73736E'],
-          [3, 1, '#222222'],
-          [0, 2, '#C8C8C4'],
-          [2, 2, '#52524E'],
-        ]
+        [0, 0, '#222222'],
+        [2, 0, '#C8C8C4'],
+        [1, 1, '#73736E'],
+        [3, 1, '#222222'],
+        [0, 2, '#C8C8C4'],
+        [2, 2, '#52524E'],
+      ]
       : [
-          [0, 0, '#222222'],
-          [2, 0, '#C8C8C4'],
-          [1, 1, '#73736E'],
-        ];
+        [0, 0, '#222222'],
+        [2, 0, '#C8C8C4'],
+        [1, 1, '#73736E'],
+      ];
 
   const cols = pattern === 'full' ? 4 : 3;
   const rows = pattern === 'full' ? 3 : 2;
@@ -254,6 +254,39 @@ function PixelChecker({
           height={unit - 2}
           rx={1.5}
           fill={fill}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function PixelCornerL({ className = '' }: { className?: string }) {
+  const squareSize = 10;
+  const step = 15;
+  const total = 2 * step + squareSize;
+  const cells: [number, number][] = [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [0, 1],
+    [0, 2],
+  ];
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${total} ${total}`}
+      shapeRendering="crispEdges"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      {cells.map(([col, row]) => (
+        <rect
+          key={`${col}-${row}`}
+          x={col * step}
+          y={row * step}
+          width={squareSize}
+          height={squareSize}
+          fill="#1B1B19"
         />
       ))}
     </svg>
@@ -384,7 +417,13 @@ export default function HeroSection({
       className="snap-section bg-white font-[family-name:var(--font-geist-mono)] relative z-20 min-h-screen min-h-[100dvh] w-full text-[#222222] overflow-hidden flex items-stretch"
     >
       <PixelReveal />
-      {/* Decorative Pixel Checkerboard Accents */}
+      {/* Decorative Pixel Checkerboard & Corner L Accents */}
+      <PixelCornerL
+        className="hidden lg:block absolute top-[clamp(0.75rem,1.15vw,1.5rem)] left-[clamp(0.75rem,1.15vw,1.5rem)] w-[clamp(34px,2.8vw,48px)] h-[clamp(34px,2.8vw,48px)] opacity-95"
+      />
+      <PixelCornerL
+        className="hidden lg:block absolute bottom-[clamp(0.75rem,1.15vw,1.5rem)] left-[clamp(0.75rem,1.15vw,1.5rem)] w-[clamp(34px,2.8vw,48px)] h-[clamp(34px,2.8vw,48px)] -scale-y-100 opacity-95"
+      />
       <PixelChecker
         pattern="full"
         className="absolute top-4 right-4 scale-75 origin-top-right sm:scale-100 sm:top-7 sm:right-7 lg:top-[clamp(1.75rem,3.1vw,3.75rem)] lg:right-[clamp(2rem,3.75vw,4.5rem)] opacity-90"
